@@ -1,0 +1,21 @@
+# Python and env files
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# Ansible sensitive files
+group_vars/all/pass.yml
+vault.pass
+*.vault
+*.pem
+*.key
+*.env
+*.log
+
+# IDE / local configs
+.vscode/
+.idea/

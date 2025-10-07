@@ -1,0 +1,21 @@
+---
+- hosts: localhost
+  connection: local
+  tasks:
+  - name: start an instance with a public IP address
+    amazon.aws.ec2_instance:
+      name: "{{ item.name }}"
+      key_name: "A4L"
+      instance_type: t2.micro
+      security_group: default
+      region: us-east-1
+      aws_access_key: "{{ec2_access_key}}"  # From vault as defined
+      aws_secret_key: "{{ec2_secret_key}}"  # From vault as defined      
+      network:
+        assign_public_ip: true
+      image_id: "{{ item.image_id }}"
+    loop:
+      - { name: "managed-node-1", image_id: "ami-052064a798f08f0d3" }
+      - { name: "managed-node-2", image_id: "ami-0360c520857e3138f" }
+      - { name: "managed-node-3", image_id: "ami-0360c520857e3138f" }
+
